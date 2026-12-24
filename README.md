@@ -15,6 +15,7 @@
 - `registry/tokens.json` — All **2,500** unique projects whose primary blockchain is **Scroll**
 - `registry/blockchains.json` — Full 40-blockchain catalog metadata
 - `lean-proofs/TokenomicsInvariants.lean` — Formally verified invariants (Lean 4.37.1)
+- `rattle-contracts/` — Rattle (`.rt`) + AnTT (`.antt`) research-preview contract scaffolds (unverified until run with Rattle toolchain on Linux x86-64)
 - `crypto-inventory/` — 4-Category 5W1H Cryptographic Inventory + CycloneDX 1.6 CBOM + SAST scanner
 - `web/` — Zero-build GitHub Pages explorer (standalone)
 
@@ -22,21 +23,21 @@
 
 | ID | Symbol | Project Name | Category | Conway Rule | PQC Standards |
 | -- | ------ | ------------ | -------- | ----------- | ------------- |
-| 8 | `QHYPER0008` | Hyperverse Prime Token | `omniverse` | `B3678/S34678` | FIPS-204-ML-DSA-65, FIPS-205-SLH-DSA |
-| 48 | `QHORIZ0048` | Horizon Prime Token | `omniverse` | `B3678/S34678` | FIPS-203-ML-KEM-768, FIPS-204-ML-DSA-87, FIPS-205-SLH-DSA |
-| 88 | `QEQUIN0088` | Equinox Prime Token | `omniverse` | `B3/S234` | FIPS-203-ML-KEM-1024, FIPS-204-ML-DSA-65 |
-| 128 | `QMATRI0128` | Matrix Prime Token | `omniverse` | `B3678/S34678` | FIPS-204-ML-DSA-65, FIPS-205-SLH-DSA |
-| 168 | `QAETHE0168` | Aether Alpha Token | `omniverse` | `B36/S23` | FIPS-203-ML-KEM-768, FIPS-204-ML-DSA-65 |
-| 208 | `QLATTI0208` | Lattice Alpha Token | `omniverse` | `B3678/S34678` | FIPS-203-ML-KEM-1024, FIPS-204-ML-DSA-65 |
-| 248 | `QNADIR0248` | Nadir Alpha Token | `omniverse` | `B3/S234` | FIPS-203-ML-KEM-768, FIPS-204-ML-DSA-65 |
-| 288 | `QPRISM0288` | Prism Alpha Token | `omniverse` | `B3/S234` | FIPS-203-ML-KEM-1024, FIPS-204-ML-DSA-65 |
-| 328 | `QCONTI0328` | Continuum Beta Token | `omniverse` | `B3/S23` | FIPS-203-ML-KEM-1024, FIPS-204-ML-DSA-65 |
-| 368 | `QQUASA0368` | Quasar Beta Token | `omniverse` | `B3678/S34678` | FIPS-203-ML-KEM-768, FIPS-204-ML-DSA-65 |
-| 408 | `QINFIN0408` | Infinity Beta Token | `omniverse` | `B3/S234` | FIPS-204-ML-DSA-65, FIPS-205-SLH-DSA |
-| 448 | `QXENOV0448` | Xenoverse Gamma Token | `omniverse` | `B36/S23` | FIPS-203-ML-KEM-768, FIPS-204-ML-DSA-87, FIPS-205-SLH-DSA |
-| 488 | `QASTRA0488` | Astral Gamma Token | `omniverse` | `B36/S23` | FIPS-203-ML-KEM-768, FIPS-204-ML-DSA-87, FIPS-205-SLH-DSA |
-| 528 | `QMERID0528` | Meridian Gamma Token | `omniverse` | `B3/S234` | FIPS-204-ML-DSA-65, FIPS-205-SLH-DSA |
-| 568 | `QVECTO0568` | Vectoris Gamma Token | `omniverse` | `B3/S23` | FIPS-203-ML-KEM-768, FIPS-204-ML-DSA-65 |
+| 8 | `HYP` | Hyperverse Prime | `omniverse` | `B3/S23` | FIPS-203-ML-KEM-768, FIPS-204-ML-DSA-65 |
+| 48 | `HOR` | Horizon Prime | `omniverse` | `B3/S23` | FIPS-203-ML-KEM-768, FIPS-204-ML-DSA-65 |
+| 88 | `EQU` | Equinox Prime | `omniverse` | `B36/S23` | FIPS-203-ML-KEM-768, FIPS-204-ML-DSA-87, FIPS-205-SLH-DSA |
+| 128 | `MAT` | Matrix Prime | `omniverse` | `B3678/S34678` | FIPS-203-ML-KEM-768, FIPS-204-ML-DSA-87, FIPS-205-SLH-DSA |
+| 168 | `AETH` | Aether Alpha | `omniverse` | `B36/S23` | FIPS-203-ML-KEM-1024, FIPS-204-ML-DSA-65 |
+| 208 | `LATT` | Lattice Alpha | `omniverse` | `B3678/S34678` | FIPS-203-ML-KEM-768, FIPS-204-ML-DSA-87, FIPS-205-SLH-DSA |
+| 248 | `NADI` | Nadir Alpha | `omniverse` | `B3/S234` | FIPS-203-ML-KEM-768, FIPS-204-ML-DSA-65 |
+| 288 | `NYSN` | Prism Alpha | `omniverse` | `B3678/S34678` | FIPS-203-ML-KEM-1024, FIPS-204-ML-DSA-65 |
+| 328 | `VCHL` | Continuum Beta | `omniverse` | `B36/S23` | FIPS-204-ML-DSA-65, FIPS-205-SLH-DSA |
+| 368 | `CFWJ` | Quasar Beta | `omniverse` | `B36/S23` | FIPS-203-ML-KEM-1024, FIPS-204-ML-DSA-65 |
+| 408 | `JJLH` | Infinity Beta | `omniverse` | `B3/S23` | FIPS-203-ML-KEM-1024, FIPS-204-ML-DSA-65 |
+| 448 | `QNAF` | Xenoverse Gamma | `omniverse` | `B3678/S34678` | FIPS-203-ML-KEM-1024, FIPS-204-ML-DSA-65 |
+| 488 | `XQPD` | Astral Gamma | `omniverse` | `B36/S23` | FIPS-204-ML-DSA-65, FIPS-205-SLH-DSA |
+| 528 | `EUEB` | Meridian Gamma | `omniverse` | `B36/S23` | FIPS-203-ML-KEM-768, FIPS-204-ML-DSA-87, FIPS-205-SLH-DSA |
+| 568 | `LXSZ` | Vectoris Gamma | `omniverse` | `B3/S23` | FIPS-203-ML-KEM-768, FIPS-204-ML-DSA-65 |
 
 ## Local Verification
 
